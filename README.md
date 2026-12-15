@@ -1,6 +1,6 @@
 # NUEZ MOSCADA · Café et boulangerie — sitio web
 
-Sitio de una sola página para **NUEZ MOSCADA Café et Boulangerie**
+Sitio sencillo (página principal + menú) para **NUEZ MOSCADA Café et Boulangerie**
 (Calz. de las Brujas 309, Coapa, Tlalpan, CDMX).
 
 Es HTML, CSS y JavaScript sin compilación: se sube tal cual a cualquier hosting
@@ -17,7 +17,6 @@ La página solo muestra información confirmada:
 | --- | --- |
 | Dirección, teléfono, Plus Code, calificación 4.5 y 128 reseñas, horario del sábado y apertura del domingo | Google Maps |
 | Menú completo con precios (bebidas, desayunos, ciabattas, croissants, sándwiches, toast, wraps, ensaladas, pastas, fajitas, pizzas y bowls), "desayunos hasta las 13:30", paquete de desayuno por $60, pan gourmet en mostrador, WiFi | Fotos del menú impreso del local (nov. 2026) |
-| Pizarrón de bebidas, barra, vitrina con croissants y pasteles (para el 3D) | Foto del local en Google Maps |
 | Pumpkin Latte, Pumpkin Spice + panqué de calabaza (temporada), "para comer aquí o para llevar", fotos | Instagram @nuezmoscada_coapa |
 
 Lo que no se sabe (horario de lunes a viernes, cierre del domingo) se muestra como
@@ -25,18 +24,25 @@ Lo que no se sabe (horario de lunes a viernes, cierre del domingo) se muestra co
 
 ## Qué incluye
 
-| Sección | Qué hace |
+### Página principal — `index.html`
+
+Sencilla, como la de su Instagram (estilo "link en la bio"), con el mismo estilo del menú:
+
+| Parte | Qué tiene |
 | --- | --- |
-| Recorrido 3D (portada) | Recreación 3D del local basada en su foto de Google Maps. Al deslizar, la cámara entra desde la banqueta hasta la barra y el pizarrón. Tocar la vitrina, un pastel, la taza o una bebida del pizarrón lleva a ese producto en el menú; tocar el letrero lleva a "Cómo llegar". De día, tarde o noche según la hora de CDMX; letrero "Abierto/Cerrado" según el horario; lluvia si está lloviendo en Coapa (Open-Meteo). |
-| Menú (vista corta) | Datos útiles, las 8 secciones con cuántas opciones hay y desde cuánto, y botón al menú completo. En computadora muestra el QR para abrirlo en el celular. |
-| Barra inferior (celular) | Inicio · Menú · Fotos · Reseñas · Llegar, siempre a la mano como en una app. |
-| Fotos | Visor oficial del perfil de Instagram: muestra sus publicaciones recientes y se actualiza solo. |
-| Reseñas | Calificación de Google y botones para leer y escribir reseñas (abren Google con el Place ID del local). |
-| Visítanos | Dirección, Plus Code, Google Maps y Waze, horario con el día de hoy resaltado, WhatsApp, teléfono, Instagram y mapa. |
+| Portada | Foto en blanco y negro, logo, nombre y "Coapa · Tlalpan". Debajo, si está abierto hoy. |
+| Botones grandes | **Ver el menú** (`menu/`) y **Pedir para llevar** (`menu/?llevar`, abre el menú ya en modo pedido). |
+| Redes y contacto | Instagram, WhatsApp, llamar y Google Maps. Facebook y TikTok aparecen solos si se ponen en `config.js` (hoy no se conocen). |
+| Bueno saber | Los mismos recuadros del menú (desayunos hasta las 13:30, paquete de $60, WiFi…). |
+| Horario | La semana con el día de hoy resaltado. |
+| Cómo llegar | Dirección, Google Maps, Waze, copiar dirección y mapa. |
+| Reseñas en Google | Calificación y botones para leer y dejar reseña. |
+| En su Instagram | Visor oficial del perfil (se actualiza solo) y botón para seguirlos. |
+| Pie | Botón para compartir la página. En computadora se ve el QR del menú. |
 
 ### Página del menú (la del QR) — `menu/`
 
-Página aparte, ligera (sin 3D), pensada para abrirse en el celular al escanear el QR de la mesa.
+Página aparte, pensada para abrirse en el celular al escanear el QR de la mesa.
 Tiene el estilo del menú impreso del local: papel kraft, letra de máquina de escribir (Courier Prime),
 etiquetas negras y una foto en blanco y negro al inicio de cada sección.
 
@@ -48,13 +54,28 @@ etiquetas negras y una foto en blanco y negro al inicio de cada sección.
 
 ### Pedido para llevar por WhatsApp — `js/pedido.js`
 
-- En el menú, el botón **"Pedir para llevar por WhatsApp"** muestra un **+** junto a cada producto.
-  También se abre así con `menu/?llevar` (lo usa el botón de la página principal).
-- Al tocar **+** se elige tamaño (CH / GDE), cantidad, "en paquete +$60" en los desayunos e
-  indicaciones. El bowl se arma con sus 6 pasos (base, proteína, 3 toppings, semilla, queso, aderezo).
-- La barra de abajo muestra el pedido y el total estimado. En "Ver mi pedido" se pone el nombre
-  y la hora a la que pasa, y **"Enviar pedido por WhatsApp"** abre WhatsApp con el mensaje ya
-  escrito para el número de `config.js` (`whatsapp`). El cliente solo lo envía.
+- Abajo del menú siempre está el botón **"Pedir para llevar"**. Al tocarlo (o al entrar con
+  `menu/?llevar`), cada platillo muestra **Agregar**; al tocarlo se vuelve **− 1 +** para
+  cambiar la cantidad. Las bebidas con tamaño tienen un botón por tamaño (Chico / Grande).
+- Los desayunos abren una hojita para elegir si van **en paquete (+$60)**, la cantidad y
+  indicaciones. El bowl se arma con sus 6 pasos.
+- La barra de abajo muestra cuántas cosas lleva y el **total**. En "Ver mi pedido" se puede
+  cambiar o quitar, poner el nombre y cuándo pasa (lo antes posible, 15 min, 30 min, 1 hora o
+  una hora exacta). **"Mandar pedido por WhatsApp"** abre WhatsApp con el mensaje ya escrito
+  para el número de `config.js` (`whatsapp`):
+
+  ```
+  ¡Buenas! Quisiera *para llevar*:
+
+  • 2 × Espresso — $70
+  • 1 × Jugo · Naranja (Grande) — $60
+
+  *Total: $130*
+  A nombre de: Ana
+  Paso por él en unos 15 min
+
+  ¡Gracias!
+  ```
 - El pedido se guarda en el celular del cliente, así no se pierde si cierra la página.
 - **Mientras `MODO_DEMO` sea `true`**, antes de abrir WhatsApp se muestra "Así llega tu pedido"
   con el mensaje y un aviso, para que nadie mande por accidente un pedido de prueba al local.
@@ -68,14 +89,14 @@ etiquetas negras y una foto en blanco y negro al inicio de cada sección.
   tarjeta impresa.
 
 Modo claro y oscuro automático, pensado primero para celular, y respeta la opción
-"reducir movimiento" (en ese caso la portada es una imagen fija).
+"reducir movimiento".
 
 ## Archivos
 
 ```
 index.html          la página principal
 menu/index.html     la página del menú (la que abre el QR)
-creditos.html       créditos (Instagram, modelos 3D, three.js)
+creditos.html       créditos (Instagram y fotos de uso libre)
 robots.txt          bloquea buscadores mientras sea propuesta
 css/styles.css      estilos de la página principal (colores al inicio, en :root)
 css/menu.css        estilos de la página del menú
@@ -85,13 +106,9 @@ js/comun.js         horario e índice del menú, compartido por las dos páginas
 js/app.js           funcionamiento de la página principal
 js/menu-page.js     funcionamiento de la página del menú
 js/pedido.js        pedido para llevar por WhatsApp (página del menú)
-js/tour3d.js        el recorrido 3D de la portada
-vendor/three/       three.js r170 (motor 3D, licencia MIT)
-assets3d/           modelos .glb, texturas y fondos 360° (Poly Haven, CC0)
-img/tour-poster.webp  imagen fija del recorrido (mientras carga o sin 3D)
 img/og.jpg          imagen que aparece al compartir el enlace
 img/qr-menu.svg     el QR que abre el menú
-img/menu/           fotos en blanco y negro del menú (portada.webp y una por sección)
+img/menu/           fotos en blanco y negro (portada.webp, que usan las dos páginas, y una por sección)
 herramientas/       hacer_vista.js: arma vista-previa.html (un solo archivo, sin servidor)
 ```
 
@@ -124,8 +141,6 @@ El menú está dividido en `secciones` (las pestañas) y cada sección en `grupo
 - `pedido` (al inicio del archivo): cómo se nombra cada grupo en el mensaje de WhatsApp
   (`prefijos`, p. ej. "Chilaquiles · Con pollo") y en qué grupos se ofrece el paquete de $60.
 - Las dos páginas leen este mismo archivo: se cambia una vez y se actualizan ambas.
-- El recorrido 3D (que abre la página del menú en ese producto) usa estos `id`: `espresso`, `americano`, `cappuccino`, `cafe-latte`,
-  `latte-matcha`, el grupo `calientes`, el grupo `croissant` y el aviso `pan-mostrador`.
 
 ### Fotos del menú — `img/menu/`
 
@@ -137,7 +152,7 @@ Hoy son fotos ilustrativas de dominio público (CC0), en el mismo estilo que el 
    `portada.webp` es la foto grande de arriba (unos 1100 px).
 3. Reemplazar el archivo en `img/menu/` y quitar su crédito de `creditos.html`.
 
-### Horario y reseñas — `js/config.js`
+### Horario, reseñas y redes — `js/config.js`
 
 ```js
 horario: {
@@ -151,12 +166,12 @@ resenasGoogle: 128,
 
 `null` = por confirmar · `{ descanso: true }` = cerrado ese día.
 
-### Probar otra hora o clima
+Redes: `instagram` ya está. Si el local tiene Facebook o TikTok, poner el enlace en
+`facebook` / `tiktok` y aparecen solos en "Redes y contacto".
+
+### Probar otra hora
 
 - `?hora=sabado-20:45` muestra la página como si fuera ese día y hora.
-- `?clima=lluvia` o `?clima=sol` cambia el clima del 3D.
-- `?p=0.74` fija la cámara del recorrido (0 = afuera, 1 = pizarrón).
-- `?estatico` muestra la portada sin 3D.
 
 ## Pasar a sitio oficial
 
@@ -171,6 +186,5 @@ resenasGoogle: 128,
 ## Vista previa sin publicar
 
 `vista-previa.html` es un solo archivo con la página, el menú y los créditos incrustados: se
-abre directo en el navegador o el celular, sin servidor. La portada es la imagen fija (el
-recorrido 3D se ve en el sitio publicado). No se sube al sitio (está en `.gitignore`).
+abre directo en el navegador o el celular, sin servidor. No se sube al sitio (está en `.gitignore`).
 Para rehacerla después de cambiar algo (desde la carpeta del sitio): `node herramientas/hacer_vista.js . vista-previa.html`.

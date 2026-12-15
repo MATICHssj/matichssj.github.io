@@ -40,10 +40,10 @@
         <h4 class="it-name">${esc(p.nombre)}${p.veg ? '<svg class="veg" role="img" aria-label="vegetariano"><use href="#i-leaf"/></svg>' : ""}${p.nota ? `<span class="tag">${esc(p.nota)}</span>` : ""}</h4>
         ${p.precio != null ? '<span class="it-dots" aria-hidden="true"></span>' : ""}
         ${precio(p, g)}
-        ${g.pasos ? "" : `<button class="it-add" type="button" data-add="${esc(p._id)}" aria-label="Agregar ${esc(p.nombre)} al pedido"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>`}
       </div>
       ${p.desc ? `<p class="it-desc">${esc(p.desc)}</p>` : ""}
       ${p.ig ? `<button class="it-foto" type="button" data-ig="${esc(p.ig)}" data-titulo="${esc(p.nombre)}"><svg aria-hidden="true"><use href="#i-cam"/></svg>Ver foto</button>` : ""}
+      ${g.pasos ? "" : `<div class="it-pedir" data-pid="${esc(p._id)}"></div>`}
     </li>`;
   const grupo = g => `
     <div class="grp" id="grp-${esc(g.id)}">
@@ -112,11 +112,9 @@
     requestAnimationFrame(() => {
       pend = false;
       if (Date.now() - saltando > 700) marcar(seccionActual());
-      $("#arriba").hidden = scrollY < 900;
     });
   }, { passive: true });
   marcar(M.secciones[0].id);
-  $("#arriba").addEventListener("click", () => scrollTo({ top: 0, behavior: suave() }));
 
   /* ---------- Buscador ---------- */
   const q = $("#q"), caja = $("#buscador"), btnBuscar = $("#btnBuscar");
@@ -158,7 +156,7 @@
     if (t) scrollTo({ top: 0 });
   }
 
-  /* ---------- Enlace directo: menu/#prod-…, #grp-…, #sec-… (lo usa la página y el recorrido 3D) ---------- */
+  /* ---------- Enlace directo: menu/#prod-…, #grp-…, #sec-… ---------- */
   function irAlAncla() {
     const id = decodeURIComponent(location.hash.slice(1));
     const el = id && document.getElementById(id);

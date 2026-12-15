@@ -16,12 +16,13 @@
   const CLAVE = "nm-pedido-v1";
 
   /* ---------- Estado (se guarda en este celular) ---------- */
-  let st = { activo: false, lineas: [], nombre: "", hora: "" };
+  let st = { activo: false, lineas: [], nombre: "", hora: "", cuando: "" };
   try {
     const g = JSON.parse(localStorage.getItem(CLAVE));
     if (g && Array.isArray(g.lineas)) st = { ...st, ...g };
   } catch (_) { /* sin almacenamiento: el pedido vive mientras la página esté abierta */ }
   st.lineas = st.lineas.filter(l => (l.bowl ? U.GRUPOS[l.bowl] : U.PRODUCTOS[l.id]) && l.n > 0);
+  if (!st.cuando) st.cuando = st.hora ? "hora" : "ya";
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(st)); } catch (_) {} };
   let sec = 0;
   const nuevaClave = () => `l${Date.now().toString(36)}${(sec++).toString(36)}`;
@@ -44,7 +45,8 @@
     else if (!pre && gruposPorNombre[slug(p.nombre)].size > 1) t += ` (${g.nombre.toLowerCase()})`;
     return t;
   }
-  const tallas = g => g.tamanos || ["Chico", "Grande"];
+  const ABREV = { CH: "Chico", MED: "Mediano", GDE: "Grande" };
+  const tallas = g => (g.tamanos || ["Chico", "Grande"]).map(t => ABREV[t] || t);
   function nombreLinea(l) {
     if (l.bowl) return "Bowl";
     const p = U.PRODUCTOS[l.id];
@@ -96,17 +98,20 @@
   /* ---------- El mensaje de WhatsApp ---------- */
   function mensaje() {
     const { total, sinPrecio } = totales();
-    const L = ["Hola, quiero hacer un pedido *para llevar*:", ""];
+    const L = ["¡Buenas! Quisiera *para llevar*:", ""];
     st.lineas.forEach(l => {
       const u = unitario(l);
       L.push(`• ${l.n} × ${nombreLinea(l)} — ${u != null ? dinero(u * l.n) : "precio por confirmar"}`);
       detalles(l).forEach(x => L.push(`   ${x}`));
     });
-    L.push("", `*Total estimado: ${dinero(total)}*${sinPrecio ? ` (más ${sinPrecio === 1 ? "1 producto" : `${sinPrecio} productos`} por confirmar)` : ""}`);
+    L.push("", `*Total: ${dinero(total)}*${sinPrecio ? ` (más ${sinPrecio === 1 ? "1 producto" : `${sinPrecio} productos`} por confirmar)` : ""}`);
     if (st.nombre.trim()) L.push(`A nombre de: ${st.nombre.trim()}`);
-    if (st.hora) L.push(`Paso por él a las ${aHora(aMin(st.hora))}`);
+    if (st.cuando === "hora") { if (st.hora) L.push(`Paso por él a las ${aHora(aMin(st.hora))}`); }
+    else L.push(`Paso por él ${CUANDO[st.cuando] || CUANDO.ya}`);
+    L.push("", "¡Gracias!");
     return L.join("\n");
   }
+  const CUANDO = { ya: "lo antes posible", 15: "en unos 15 min", 30: "en unos 30 min", 60: "en 1 hora" };
   const urlWhatsApp = () => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(mensaje())}`;
 
   /* ---------- Avisos cortos ---------- */
@@ -122,8 +127,8 @@
   function activar(on = true, avisar = false) {
     st.activo = !!on; guardar();
     document.body.classList.toggle("llevar", st.activo);
-    barra.hidden = !st.activo;
-    if (st.activo && avisar) toast("Toca + junto a lo que quieras llevar");
+    pintar();
+    if (st.activo && avisar) toast("Toca Agregar en lo que quieras llevar");
   }
   $("#btnLlevar").addEventListener("click", () => activar(true, true));
 
@@ -219,8 +224,50 @@
     toast("Quitado del pedido");
   });
 
-  // botones + del menú
+  /* ---------- Agregar / − n + en cada platillo ---------- */
+  // la línea "sencilla" de un producto y tamaño (sin paquete ni indicaciones) es la que mueven los botones − +
+  const sencilla = (id, t) => st.lineas.find(l => l.id === id && (l.talla || 0) === t && !l.paquete && !(l.nota || "").trim());
+  const usaHoja = p => !!(PAQ && PAQ.grupos.includes(p.grupo)); // desayunos: se pregunta si va en paquete
+  function cambiar(id, t, d) {
+    let l = sencilla(id, t);
+    if (!l && d > 0) { l = { id, n: 0, talla: t, k: nuevaClave() }; st.lineas.push(l); }
+    if (!l) return;
+    l.n = Math.max(0, Math.min(50, l.n + d));
+    if (!l.n) st.lineas = st.lineas.filter(x => x !== l);
+    if (d > 0 && l.n === 1) toast(`Agregado: ${nombreLinea(l)}`);
+    guardar(); pintar();
+  }
+  const MAS = '<svg aria-hidden="true"><use href="#i-plus"/></svg>';
+  function controles(p) {
+    const id = esc(p._id);
+    if (usaHoja(p)) {
+      const n = st.lineas.filter(l => l.id === p._id).reduce((a, l) => a + l.n, 0);
+      return `${n ? `<span class="pd-ya">${n} en tu pedido</span>` : ""}<button class="pd-add" type="button" data-add="${id}" aria-label="Agregar ${esc(p.nombre)}">${MAS}Agregar</button>`;
+    }
+    const g = U.GRUPOS[p.grupo];
+    const vars = Array.isArray(p.precio) ? p.precio.map((_, i) => ({ t: i, etq: tallas(g)[i] })) : [{ t: 0, etq: "" }];
+    return vars.map(({ t, etq }) => {
+      const l = sencilla(p._id, t);
+      const quien = esc(`${p.nombre}${etq ? ` ${etq.toLowerCase()}` : ""}`);
+      if (!l) return `<button class="pd-add" type="button" data-inc="${id}" data-t="${t}" aria-label="Agregar ${quien}">${MAS}${etq ? esc(etq) : "Agregar"}</button>`;
+      return `<div class="pd-step" role="group" aria-label="${quien} en tu pedido">${etq ? `<span>${esc(etq)}</span>` : ""}<button type="button" data-dec="${id}" data-t="${t}" aria-label="${l.n === 1 ? "Quitar" : "Uno menos"}">−</button><output>${l.n}</output><button type="button" data-inc="${id}" data-t="${t}" aria-label="Uno más">+</button></div>`;
+    }).join("");
+  }
+  function pintarControles() {
+    // si el botón tocado se vuelve a dibujar, el foco regresa a su equivalente
+    const a = document.activeElement, caja = a && a.closest && a.closest(".it-pedir");
+    const foco = caja && { pid: caja.dataset.pid, t: a.dataset.t, inc: "inc" in a.dataset, dec: "dec" in a.dataset, add: "add" in a.dataset };
+    $$(".it-pedir").forEach(c => { const p = U.PRODUCTOS[c.dataset.pid]; if (p) c.innerHTML = controles(p); });
+    if (!foco) return;
+    const c = $(`.it-pedir[data-pid="${CSS.escape(foco.pid)}"]`); if (!c) return;
+    const t = foco.t != null ? `[data-t="${foco.t}"]` : "";
+    const b = (foco.dec && $(`[data-dec]${t}`, c)) || (foco.add && $("[data-add]", c)) || $(`[data-inc]${t}`, c);
+    if (b) b.focus({ preventScroll: true });
+  }
+
   document.addEventListener("click", ev => {
+    const s = ev.target.closest(".it-pedir [data-inc], .it-pedir [data-dec]");
+    if (s) { cambiar(s.dataset.inc || s.dataset.dec, Number(s.dataset.t) || 0, s.dataset.inc ? 1 : -1); return; }
     const b = ev.target.closest("[data-add], [data-bowl]");
     if (!b) return;
     if (b.dataset.bowl) abrirAgregar({ bowl: b.dataset.bowl, n: 1, picks: {} });
@@ -230,26 +277,31 @@
   /* ---------- Hoja "Tu pedido" ---------- */
   const hojaPd = $("#pedido"), lista = $("#pdLineas"), enviar = $("#pdEnviar");
   $("#pdTel").textContent = C.telefonoVisible;
-  const nombre = $("#pdNombre"), hora = $("#pdHora");
+  const nombre = $("#pdNombre"), hora = $("#pdHora"), horaCampo = $("#pdHoraCampo");
   nombre.value = st.nombre || ""; hora.value = st.hora || "";
   nombre.addEventListener("input", () => { st.nombre = nombre.value; guardar(); enviar.href = urlWhatsApp(); });
   hora.addEventListener("input", () => { st.hora = hora.value; guardar(); enviar.href = urlWhatsApp(); });
+  const cuando = $$('input[name="cuando"]');
+  cuando.forEach(r => {
+    r.checked = r.value === st.cuando;
+    r.addEventListener("change", () => {
+      st.cuando = r.value; horaCampo.hidden = st.cuando !== "hora"; guardar(); enviar.href = urlWhatsApp();
+      if (st.cuando === "hora") hora.focus();
+    });
+  });
+  horaCampo.hidden = st.cuando !== "hora";
 
   function pintar() {
     const { total, sinPrecio, piezas } = totales();
     const vacio = !st.lineas.length;
-    // barra inferior
-    barra.classList.toggle("vacia", vacio);
+    // barra inferior: fuera del modo "para llevar" es el botón para entrar
+    const cta = !st.activo && vacio;
+    barra.classList.toggle("cta", cta);
+    barra.classList.toggle("vacia", st.activo && vacio);
     $("#bpN").textContent = piezas;
-    $("#bpTxt").textContent = vacio ? "Toca + para agregar" : "Ver mi pedido";
-    $("#bpTotal").textContent = vacio ? "" : dinero(total) + (sinPrecio ? "+" : "");
-    // contador en cada botón +
-    const porProducto = {};
-    st.lineas.forEach(l => { if (l.id) porProducto[l.id] = (porProducto[l.id] || 0) + l.n; });
-    $$("[data-add]").forEach(b => {
-      const n = porProducto[b.dataset.add];
-      if (n) b.dataset.n = n; else delete b.dataset.n;
-    });
+    $("#bpTxt").textContent = cta ? "Pedir para llevar" : vacio ? "Toca Agregar en lo que quieras" : "Ver mi pedido";
+    $("#bpTotal").textContent = cta ? "por WhatsApp" : vacio ? "" : dinero(total) + (sinPrecio ? "+" : "");
+    pintarControles();
     // hoja del pedido
     lista.innerHTML = st.lineas.map(l => {
       const u = unitario(l);
@@ -297,7 +349,10 @@
     pintar();
     hojaPd.showModal();
   }
-  $("#bpVer").addEventListener("click", abrirPedido);
+  $("#bpVer").addEventListener("click", () => {
+    if (!st.activo) { activar(true, !st.lineas.length); if (!st.lineas.length) return; }
+    abrirPedido();
+  });
 
   $("#pdVaciar").addEventListener("click", () => {
     if (!st.lineas.length) return;
@@ -327,6 +382,5 @@
   /* ---------- Arranque ---------- */
   const pedirlo = new URLSearchParams(location.search).has("llevar");
   activar(st.activo || pedirlo, pedirlo && !st.lineas.length);
-  pintar();
   window.NM_PEDIDO = { activar: () => activar(true, true), mensaje };
 })();

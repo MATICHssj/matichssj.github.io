@@ -1,6 +1,5 @@
 // Arma una vista previa de UN SOLO ARCHIVO (sin servidor ni internet propio):
 // la página principal, el menú y los créditos van dentro, con CSS, JS e imágenes incrustados.
-// La portada usa la imagen fija (el recorrido 3D necesita el sitio publicado).
 // Uso: node hacer_vista.js <carpeta del sitio> <salida.html>
 const fs = require('fs');
 const path = require('path');
@@ -44,14 +43,8 @@ function incrustar(html, base) {
 }
 
 const pagina = incrustar(leer('index.html'), '')
-  .replace(/src="img\/tour-poster\.webp"/g, `src="${dataUri('img/tour-poster.webp', 'image/webp')}"`)
-  .replace(/src="img\/qr-menu\.svg"/g, `src="${dataUri('img/qr-menu.svg', 'image/svg+xml')}"`)
-  .replace('<section class="tour"', '<section class="tour tour--static"')
-  .replace('Desliza para entrar al local en 3D', 'El recorrido 3D se ve en el sitio publicado')
-  // lo mismo que hace tour3d.js al cargar: sube el texto de la portada lo que tapa el encabezado
-  .replace('</body>', `<script>(function () { var t = document.querySelector(".tour"); if (!t) return;
-  var f = function () { t.style.setProperty("--off", Math.max(0, Math.round(t.getBoundingClientRect().top)) + "px"); };
-  f(); addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); })();</script>\n</body>`);
+  .replace(/src="img\/menu\/portada\.webp"/g, () => `src="${dataUri('img/menu/portada.webp', 'image/webp')}"`)
+  .replace(/src="img\/qr-menu\.svg"/g, () => `src="${dataUri('img/qr-menu.svg', 'image/svg+xml')}"`);
 // fotos del menú: la portada va directo en el HTML; las de cada sección, en NM_FOTOS (las lee menu-page.js)
 const fotosMenu = fs.existsSync(path.join(SITIO, 'img/menu'))
   ? fs.readdirSync(path.join(SITIO, 'img/menu')).filter(f => f.endsWith('.webp')) : [];

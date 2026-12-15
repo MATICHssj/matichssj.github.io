@@ -16,8 +16,7 @@
            ig       código de una publicación de Instagram (instagram.com/p/CODIGO/)
                     → agrega el botón "Ver foto"
            nota     etiqueta corta (p. ej. "De temporada")
-           id       solo hace falta en los que usa el recorrido 3D:
-                    espresso, americano, cappuccino, cafe-latte, latte-matcha
+           id       (opcional) nombre fijo para enlazar el producto: menu/#prod-<id>
    ========================================================= */
 window.NM_MENU = {
   esParcial: false,

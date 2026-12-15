@@ -17,6 +17,9 @@ window.NM_CONFIG = {
   telefonoLink: "+525517173272",
   instagram: "https://www.instagram.com/nuezmoscada_coapa/",
   instagramUsuario: "@nuezmoscada_coapa",
+  /* Otras redes: poner el enlace cuando el local lo confirme (null = no se muestra) */
+  facebook: null,   // ej. "https://www.facebook.com/…"
+  tiktok: null,     // ej. "https://www.tiktok.com/@…"
 
   /* Ubicación (Google Maps) */
   direccion: "Calz. de las Brujas 309, Coapa, Rinconada de las Hadas, Tlalpan, 14390 CDMX",

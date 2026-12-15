@@ -4,29 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>NUEZ MOSCADA · Café et boulangerie en Coapa</title>
-  <meta name="description" content="NUEZ MOSCADA Café et Boulangerie en Calz. de las Brujas 309, Coapa, Tlalpan, CDMX. Menú, fotos, reseñas en Google, horario y cómo llegar.">
+  <meta name="description" content="NUEZ MOSCADA Café et Boulangerie en Calz. de las Brujas 309, Coapa, Tlalpan, CDMX. Menú, pedidos para llevar por WhatsApp, Instagram, horario y cómo llegar.">
   <!-- PROPUESTA: quitar esta línea cuando el sitio sea oficial -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#1f4e5a">
+  <meta name="theme-color" content="#d7d0c3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NUEZ MOSCADA · Café et boulangerie">
-  <meta property="og:description" content="Calz. de las Brujas 309, Coapa, Tlalpan. Menú, fotos, reseñas y cómo llegar.">
+  <meta property="og:description" content="Calz. de las Brujas 309, Coapa, Tlalpan. Menú, pedidos para llevar y cómo llegar.">
   <meta property="og:image" content="img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Dancing+Script:wght@500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Oswald:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="preload" as="image" href="img/tour-poster.webp">
-  <script type="importmap">
-    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
-  </script>
 </head>
 <body>
 
-<!-- Logo reutilizable -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 200 200">
     <circle cx="100" cy="100" r="98" fill="#1f4e5a"/>
@@ -41,208 +37,104 @@
     <text x="100" y="144" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="27" letter-spacing="2">MOSCADA</text>
     <text x="100" y="170" text-anchor="middle" fill="#fff" font-family="'Dancing Script', cursive" font-weight="600" font-size="19">Café et boulangerie</text>
   </symbol>
-  <symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></symbol>
-  <symbol id="ico-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
-  <symbol id="ico-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="ico-tel" viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4a2.3 2.3 0 0 1-2.4 1.8A15.6 15.6 0 0 1 4.8 5.9 2.3 2.3 0 0 1 6.6 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="ico-menu" viewBox="0 0 24 24"><path d="M7 3v8a3 3 0 0 0 3 3v7M10 3v6M4 3v6a3 3 0 0 0 3 3M17 21V3c-2.2 1.2-3 4-3 7 0 2 1 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="ico-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 5l1.5-2h5L16 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="ico-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="ico-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.3.3-.6.6-.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.7 2.3 4.6 5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4a2.3 2.3 0 0 1-2.4 1.8A15.6 15.6 0 0 1 4.8 5.9 2.3 2.3 0 0 1 6.6 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M7 3v8a3 3 0 0 0 3 3v7M10 3v6M4 3v6a3 3 0 0 0 3 3M17 21V3c-2.2 1.2-3 4-3 7 0 2 1 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.1 11.2a1.5 1.5 0 0 1-1.5 1.3H7.6a1.5 1.5 0 0 1-1.5-1.3L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="demo-bar" id="demoBar" role="note">
-  <span><strong>Propuesta de sitio web</strong><span class="solo-escritorio"> para NUEZ MOSCADA</span> · versión de prueba</span>
-</div>
+<div class="demo" id="demoBar" role="note">Propuesta de sitio web · versión de prueba</div>
 
-<header class="site-header" id="top">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="NUEZ MOSCADA, inicio">
-      <svg class="brand-logo" aria-hidden="true"><use href="#logo"/></svg>
-      <span class="brand-text"><b>NUEZ MOSCADA</b><i>Café et boulangerie</i></span>
-    </a>
-    <nav class="main-nav" aria-label="Secciones">
-      <a href="menu/">Menú</a>
-      <a href="#fotos">Fotos</a>
-      <a href="#resenas">Reseñas</a>
-      <a href="#visitanos">Visítanos</a>
-    </nav>
-    <span class="status-pill" id="statusPill" hidden></span>
-    <a class="head-wa" id="headWa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-      <svg aria-hidden="true"><use href="#ico-wa"/></svg>
-    </a>
+<header class="portada">
+  <img class="portada-foto" src="img/menu/portada.webp" alt="" fetchpriority="high" decoding="async">
+  <div class="portada-txt">
+    <svg class="portada-logo" aria-hidden="true"><use href="#logo"/></svg>
+    <h1>NUEZ MOSCADA</h1>
+    <p class="portada-sub">Café et boulangerie</p>
+    <p class="portada-lugar">Coapa · Tlalpan, CDMX</p>
   </div>
 </header>
 
-<main>
+<main class="wrap">
+  <a class="estado" id="estado" href="#horario">Horario de hoy por confirmar</a>
 
-  <!-- ============ RECORRIDO 3D (portada) ============ -->
-  <section class="tour" id="recorrido" aria-label="Recorrido 3D por NUEZ MOSCADA">
-    <div class="tour-sticky">
-      <img class="tour-poster" src="img/tour-poster.webp" alt="Recreación 3D de la fachada de NUEZ MOSCADA en Coapa, con el letrero redondo y la barra al fondo" fetchpriority="high">
-      <canvas id="tourCanvas" aria-hidden="true"></canvas>
-      <div class="tour-shade" aria-hidden="true"></div>
+  <!-- Lo principal: el menú y el pedido para llevar -->
+  <nav class="acciones" aria-label="Menú y pedidos">
+    <a class="btn btn-tinta" href="menu/">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg><span>Ver el menú</span><svg class="btn-fl" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+    <a class="btn btn-wa" href="menu/?llevar">
+      <svg aria-hidden="true"><use href="#i-bag"/></svg><span>Pedir para llevar<small>Arma tu pedido y mándalo por WhatsApp</small></span><svg class="btn-fl" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+  </nav>
 
-      <div class="tour-loader" id="tourLoader" aria-hidden="true">
-        <svg><use href="#logo"/></svg>
-        <span>Cargando recorrido 3D…</span>
-        <i><b id="tourBar"></b></i>
-      </div>
+  <!-- Redes y contacto (se arma con config.js) -->
+  <section class="hoja" aria-labelledby="t-redes">
+    <h2 class="etq" id="t-redes">Redes y contacto</h2>
+    <ul class="redes" id="redes"></ul>
+  </section>
 
-      <div class="tour-step tour-step--intro on" data-from="-1" data-to="0.15">
-        <p class="eyebrow">Calz. de las Brujas 309 · Coapa, Tlalpan</p>
-        <h1>NUEZ MOSCADA<br><em>Café et boulangerie</em></h1>
-        <div class="tour-actions">
-          <a class="btn btn-primary" href="menu/">Ver el menú</a>
-          <a class="btn btn-light" data-ir="comoLlegar" target="_blank" rel="noopener">Cómo llegar</a>
-        </div>
-        <ul class="tour-facts">
-          <li><a href="#resenas"><span class="stars" aria-hidden="true">★</span> <b data-dato="calificacion">4.5</b> · <span data-dato="resenas">128</span> reseñas en Google</a></li>
-          <li id="heroHoy">Horario por confirmar</li>
-        </ul>
-        <p class="tour-scroll" aria-hidden="true">Desliza para entrar al local en 3D <span>↓</span></p>
-      </div>
-      <div class="tour-step" data-from="0.17" data-to="0.42" aria-hidden="true">
-        <h2>Para comer aquí<br>o para llevar.</h2>
-      </div>
-      <div class="tour-step" data-from="0.47" data-to="0.77" aria-hidden="true">
-        <p class="eyebrow">La barra</p>
-        <h2>Croissants y pasteles en la vitrina.</h2>
-        <p class="tour-hint">Toca la vitrina, un pastel o la taza para verlo en el menú</p>
-        <p class="tour-note">Recreación 3D basada en una foto del local</p>
-      </div>
-      <div class="tour-step" data-from="0.8" data-to="2" aria-hidden="true">
-        <p class="eyebrow">El pizarrón</p>
-        <h2>¿Qué se te antoja?</h2>
-        <p class="tour-hint">Toca una bebida del pizarrón para verla en el menú</p>
-        <div class="tour-actions">
-          <a class="btn btn-primary" href="menu/">Ver el menú</a>
-          <a class="btn btn-light" data-ir="comoLlegar" target="_blank" rel="noopener">Cómo llegar</a>
-        </div>
-      </div>
+  <section class="hoja" aria-labelledby="t-saber">
+    <h2 class="etq" id="t-saber">Bueno saber</h2>
+    <ul class="avisos" id="avisos"></ul>
+  </section>
 
-      <nav class="tour-dots" aria-label="Escenas del recorrido">
-        <button type="button" data-from="-1" data-to="0.15" data-go="0" data-label="Afuera">Afuera</button>
-        <button type="button" data-from="0.15" data-to="0.45" data-go="0.3" data-label="La puerta">La puerta</button>
-        <button type="button" data-from="0.45" data-to="0.78" data-go="0.74" data-label="La barra">La barra</button>
-        <button type="button" data-from="0.78" data-to="2" data-go="1" data-label="El pizarrón">El pizarrón</button>
-      </nav>
-      <a class="tour-skip" href="#menu">Saltar recorrido ↓</a>
-      <div class="tour-tip" id="tourTip" role="status" hidden></div>
+  <section class="hoja" id="horario" aria-labelledby="t-horario">
+    <h2 class="etq" id="t-horario">Horario</h2>
+    <table class="horario" id="horarioTabla"></table>
+    <p class="nota">Horario publicado en Google Maps. Los días “por confirmar” se ponen cuando el local los confirme.</p>
+  </section>
+
+  <section class="hoja" id="llegar" aria-labelledby="t-llegar">
+    <h2 class="etq" id="t-llegar">Cómo llegar</h2>
+    <p class="dir" data-dato="direccion"></p>
+    <div class="fila">
+      <a class="btn-chico" data-ir="comoLlegar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
+      <a class="btn-chico" data-ir="waze" target="_blank" rel="noopener">Waze</a>
+      <button class="btn-chico" id="copiarDir" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button>
+    </div>
+    <div class="mapa"><iframe id="mapa" title="Mapa de NUEZ MOSCADA en Coapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </section>
+
+  <section class="hoja" id="resenas" aria-labelledby="t-resenas">
+    <h2 class="etq" id="t-resenas">Reseñas en Google</h2>
+    <p class="cal"><b data-dato="calificacion">4.5</b><span class="estrellas" aria-hidden="true"><i id="estrellas">★★★★★</i>★★★★★</span></p>
+    <p class="cal-n"><span data-dato="resenas">128</span> reseñas en Google Maps</p>
+    <div class="fila">
+      <a class="btn-chico" data-ir="leerResenas" target="_blank" rel="noopener">Leer reseñas</a>
+      <a class="btn-chico" data-ir="escribirResena" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-star"/></svg>Dejar una reseña</a>
     </div>
   </section>
 
-  <!-- ============ MENÚ (vista corta; el menú completo está en menu/) ============ -->
-  <section class="section menu" id="menu">
-    <div class="wrap menu-grid">
-      <div>
-        <header class="section-head reveal">
-          <p class="eyebrow">Menú</p>
-          <h2>Bebidas, desayunos, pizzas y más</h2>
-          <p><span id="menuTotal">174</span> opciones del menú del local, con sus precios.</p>
-        </header>
-        <ul class="menu-avisos" id="menuAvisos" aria-label="Bueno saber"></ul>
-        <ul class="menu-cats" id="menuCats" aria-label="Secciones del menú"></ul>
-        <a class="btn btn-primary btn-block" href="menu/">Abrir el menú completo <svg class="ico" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
-        <a class="btn btn-ghost btn-block menu-llevar" href="menu/?llevar"><svg class="ico" aria-hidden="true"><use href="#ico-wa"/></svg> Pedir para llevar por WhatsApp</a>
-      </div>
-      <aside class="menu-qr reveal" aria-label="Menú en tu celular">
-        <img src="img/qr-menu.svg" alt="Código QR que abre el menú" width="200" height="200">
-        <p><b>Ábrelo en tu celular</b>Escanea el código con la cámara.</p>
-      </aside>
-    </div>
+  <section class="hoja" id="instagram" aria-labelledby="t-ig">
+    <h2 class="etq" id="t-ig">En su Instagram</h2>
+    <p class="nota">Lo último de <b data-dato="igUsuario">@nuezmoscada_coapa</b>; se actualiza solo.</p>
+    <div class="ig"><iframe id="igPerfil" title="Publicaciones recientes de Instagram de NUEZ MOSCADA" loading="lazy" scrolling="no"></iframe></div>
+    <a class="btn btn-linea" data-ir="instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span>Seguir en Instagram</span></a>
   </section>
 
-  <!-- ============ FOTOS (Instagram) ============ -->
-  <section class="section fotos" id="fotos">
-    <div class="wrap fotos-grid">
-      <header class="section-head reveal">
-        <p class="eyebrow">Fotos</p>
-        <h2>Desde su Instagram</h2>
-        <p>Publicaciones de <b data-dato="igUsuario">@nuezmoscada_coapa</b>. Se actualizan solas cada vez que publican algo nuevo.</p>
-        <a class="btn btn-primary" data-ir="instagram" target="_blank" rel="noopener">
-          <svg class="ico" aria-hidden="true"><use href="#ico-ig"/></svg> Ver su Instagram
-        </a>
-      </header>
-      <div class="ig-profile reveal">
-        <iframe id="igProfile" title="Publicaciones recientes de Instagram de NUEZ MOSCADA" loading="lazy" scrolling="no"></iframe>
-      </div>
-    </div>
+  <!-- En computadora: el QR para abrir el menú en el celular -->
+  <section class="hoja solo-pc" aria-labelledby="t-qr">
+    <h2 class="etq" id="t-qr">El menú en tu celular</h2>
+    <div class="qr"><img src="img/qr-menu.svg" alt="Código QR que abre el menú" width="150" height="150"><p>Escanéalo con la cámara de tu celular.</p></div>
   </section>
-
-  <!-- ============ RESEÑAS ============ -->
-  <section class="section resenas" id="resenas">
-    <div class="wrap">
-      <div class="review-card reveal">
-        <p class="eyebrow">Reseñas en Google</p>
-        <p class="review-score"><b data-dato="calificacion">4.5</b><span class="stars stars-big" aria-hidden="true"><i style="--v:.9">★★★★★</i>★★★★★</span></p>
-        <p class="review-count"><span data-dato="resenas">128</span> reseñas en Google Maps</p>
-        <div class="review-actions">
-          <a class="btn btn-primary" data-ir="leerResenas" target="_blank" rel="noopener">Leer las reseñas</a>
-          <a class="btn btn-ghost" data-ir="escribirResena" target="_blank" rel="noopener">Escribir una reseña</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ VISÍTANOS ============ -->
-  <section class="section visit" id="visitanos">
-    <div class="wrap visit-grid">
-      <div class="reveal">
-        <p class="eyebrow">Visítanos</p>
-        <h2>Cómo llegar</h2>
-        <p class="address" data-dato="direccion"></p>
-        <p class="pluscode">Plus Code: <b data-dato="plusCode"></b></p>
-        <div class="visit-actions">
-          <a class="btn btn-primary" data-ir="comoLlegar" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ico-pin"/></svg> Google Maps</a>
-          <a class="btn btn-ghost" data-ir="waze" target="_blank" rel="noopener">Waze</a>
-          <button class="btn btn-ghost" id="copyAddr" type="button">Copiar dirección</button>
-        </div>
-        <h3 class="hours-title">Horario</h3>
-        <table class="hours" id="hoursTable"></table>
-        <p class="hours-note">Horario publicado en Google Maps. Los demás días están por confirmar.</p>
-        <h3 class="hours-title">Contacto</h3>
-        <div class="contact-actions">
-          <a class="btn btn-wa" data-ir="whatsapp" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ico-wa"/></svg> WhatsApp</a>
-          <a class="btn btn-ghost" data-ir="telefono"><svg class="ico" aria-hidden="true"><use href="#ico-tel"/></svg> <span data-dato="telefono"></span></a>
-          <a class="btn btn-ghost" data-ir="instagram" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ico-ig"/></svg> Instagram</a>
-        </div>
-      </div>
-      <div class="map-wrap reveal">
-        <iframe id="mapFrame" title="Mapa de NUEZ MOSCADA en Coapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </div>
-  </section>
-
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <svg class="footer-logo" aria-hidden="true"><use href="#logo"/></svg>
-      <div>
-        <p class="footer-name">NUEZ MOSCADA · Café et boulangerie</p>
-        <p class="footer-addr" data-dato="direccion"></p>
-      </div>
-    </div>
-    <div class="footer-links">
-      <a data-ir="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-      <a data-ir="telefono">Llamar</a>
-      <a data-ir="instagram" target="_blank" rel="noopener">Instagram</a>
-    </div>
-    <p class="footer-small">El recorrido 3D es una recreación basada en una foto del local. <a href="creditos.html">Créditos</a></p>
-  </div>
+<footer class="pie wrap">
+  <svg class="pie-logo" aria-hidden="true"><use href="#logo"/></svg>
+  <p class="pie-nombre">NUEZ MOSCADA · Café et boulangerie</p>
+  <p class="pie-dir" data-dato="direccion"></p>
+  <button class="pie-compartir" id="compartir" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg>Compartir esta página</button>
+  <p class="pie-small">Fotos de portada y del menú: ilustrativas, de uso libre. <a href="creditos.html">Créditos</a></p>
 </footer>
-
-<!-- ============ BARRA INFERIOR (celular) ============ -->
-<nav class="tabbar" aria-label="Accesos rápidos">
-  <a href="#top"><svg aria-hidden="true"><use href="#ico-home"/></svg>Inicio</a>
-  <a href="menu/" class="tabbar-menu"><svg aria-hidden="true"><use href="#ico-menu"/></svg>Menú</a>
-  <a href="#fotos" data-sec="fotos"><svg aria-hidden="true"><use href="#ico-photo"/></svg>Fotos</a>
-  <a href="#resenas" data-sec="resenas"><svg aria-hidden="true"><use href="#ico-star"/></svg>Reseñas</a>
-  <a href="#visitanos" data-sec="visitanos"><svg aria-hidden="true"><use href="#ico-pin"/></svg>Llegar</a>
-</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -250,6 +142,5 @@
 <script src="js/menu.js"></script>
 <script src="js/comun.js"></script>
 <script src="js/app.js"></script>
-<script type="module" src="js/tour3d.js"></script>
 </body>
 </html>

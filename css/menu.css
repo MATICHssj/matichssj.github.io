@@ -256,14 +256,6 @@ svg { flex: none; }
 .pie-web svg { width: 18px; height: 18px; }
 .pie-nota { text-align: center; color: var(--muted); font: .76rem/1.5 var(--mono); margin: 14px 0 0; }
 
-.arriba {
-  position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 25;
-  width: 46px; height: 46px; border-radius: 50%; border: 0; display: grid; place-items: center;
-  background: var(--btn); color: var(--btn-txt); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5);
-}
-.arriba[hidden] { display: none; }
-.arriba svg { width: 20px; height: 20px; }
-
 /* ---------- Hojas (foto de Instagram y pedido) ---------- */
 .hoja {
   border: 0; padding: 0 0 env(safe-area-inset-bottom); margin: auto auto 0; width: 100%; max-width: 520px; max-height: 92dvh;
@@ -297,20 +289,24 @@ svg { flex: none; }
 .llevar-btn:active { transform: scale(.97); }
 .llevar .llevar-btn { display: none; }
 
-/* botón + de cada producto (solo en modo "para llevar") */
-.it-add {
-  display: none; place-items: center; flex: none; align-self: center; width: 34px; height: 34px; margin-left: 2px; padding: 0;
-  border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
-  font: 700 .86rem var(--mono); transition: transform .15s;
+/* Agregar → − n + debajo de cada platillo (solo en modo "para llevar") */
+.it-pedir { display: none; }
+.llevar .it-pedir { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 10px; }
+.pd-add {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font: 700 .88rem var(--mono); white-space: nowrap;
 }
-.llevar .it-add { display: grid; }
-.it-add svg { width: 16px; height: 16px; }
-.it-add:active { transform: scale(.9); }
-.it-add[data-n] { background: var(--btn); border-color: var(--btn); color: var(--btn-txt); }
-.it-add[data-n] svg { display: none; }
-.it-add[data-n]::after { content: attr(data-n); }
-.it-name + .it-add { margin-left: auto; }
-.llevar .precio-2 > span { width: 46px; }
+.pd-add svg { width: 15px; height: 15px; }
+.pd-add:active { transform: scale(.95); }
+.pd-step {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 3px; border-radius: 999px;
+  background: var(--btn); color: var(--btn-txt);
+}
+.pd-step span { padding: 0 4px 0 12px; font: 700 .8rem var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.pd-step button { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 1.3rem; line-height: 1; }
+.pd-step button:active { background: color-mix(in srgb, var(--btn-txt) 18%, transparent); }
+.pd-step output { min-width: 22px; text-align: center; font: 700 1rem var(--mono); }
+.pd-ya { font: .82rem var(--mono); color: var(--muted); }
 
 .grp-add {
   display: none; align-items: center; justify-content: center; gap: .5rem; width: 100%; height: 50px; margin: 12px 0 8px;
@@ -319,9 +315,8 @@ svg { flex: none; }
 .grp-add svg { width: 18px; height: 18px; }
 .llevar .grp-add { display: flex; }
 
-/* barra inferior con el pedido */
-.llevar { padding-bottom: 84px; }
-.llevar .arriba { display: none; } /* tapaba el + de los productos; la barra de categorías basta */
+/* barra inferior: "Pedir para llevar" y, ya en el pedido, el total */
+body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .barra-pedido {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 28; pointer-events: none;
   padding: 18px 14px calc(12px + env(safe-area-inset-bottom));
@@ -345,6 +340,8 @@ svg { flex: none; }
 .barra-pedido.vacia .bp-ver { background: var(--grano), var(--paper); color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
 .barra-pedido.vacia .bp-bolsa { background: var(--chip); color: var(--ink); }
 .barra-pedido.vacia .bp-bolsa b { display: none; }
+.barra-pedido.cta .bp-bolsa b { display: none; }
+.barra-pedido.cta .bp-total { font: 400 .84rem var(--mono); opacity: .8; }
 
 /* hojas del pedido */
 .hoja-form { padding-bottom: 0; overflow: hidden; }
@@ -465,4 +462,6 @@ body:has(dialog[open]) { overflow: hidden; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5);
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
-.llevar .toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
+.toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
+.pd-cuando { margin: 16px 0 0; }
+.pd-cuando .campo { margin-top: 10px; }
