@@ -54,38 +54,85 @@
 
 <div class="demo" id="demoBar" role="note">Propuesta de sitio web · versión de prueba</div>
 
-<header class="portada">
-  <img class="portada-foto" src="img/menu/portada.webp" alt="" fetchpriority="high" decoding="async">
-  <div class="portada-txt">
-    <svg class="portada-logo" aria-hidden="true"><use href="#logo"/></svg>
-    <h1>NUEZ MOSCADA</h1>
-    <p class="portada-sub">Café et boulangerie</p>
-    <p class="portada-lugar">Coapa · Tlalpan, CDMX</p>
+<!-- Barra de arriba (tablet y computadora) -->
+<header class="top" id="top">
+  <div class="top-in wrap">
+    <a class="top-marca" href="#inicio" aria-label="NUEZ MOSCADA, inicio">
+      <svg class="top-logo" aria-hidden="true"><use href="#logo"/></svg>
+      <span><b>NUEZ MOSCADA</b><i>Café et boulangerie</i></span>
+    </a>
+    <nav class="top-nav" aria-label="Secciones de la página">
+      <a href="menu/">Menú</a>
+      <a href="#para-llevar">Para llevar</a>
+      <a href="#horario">Horario</a>
+      <a href="#llegar">Cómo llegar</a>
+      <a href="#instagram">Instagram</a>
+    </nav>
+    <a class="top-wa" data-ir="whatsapp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
   </div>
 </header>
 
-<main class="wrap">
-  <a class="estado" id="estado" href="#horario">Horario de hoy por confirmar</a>
+<header class="portada" id="inicio">
+  <div class="portada-media"><img class="portada-foto" src="img/menu/portada.webp" alt="" width="1024" height="683" fetchpriority="high" decoding="async"></div>
+  <div class="portada-in">
+    <div class="portada-txt">
+      <svg class="portada-logo" aria-hidden="true"><use href="#logo"/></svg>
+      <h1>NUEZ MOSCADA</h1>
+      <p class="portada-sub">Café et boulangerie</p>
+      <p class="portada-lugar">Coapa · Tlalpan, CDMX</p>
+    </div>
+    <div class="portada-acc">
+      <a class="estado" id="estado" href="#horario">Horario de hoy por confirmar</a>
+      <!-- Lo principal: el menú y el pedido para llevar -->
+      <nav class="acciones" id="acciones" aria-label="Menú y pedidos">
+        <a class="btn btn-tinta" href="menu/">
+          <svg aria-hidden="true"><use href="#i-menu"/></svg><span>Ver el menú<small data-dato="resumenMenu">Desayunos, café, pizzas, bowls…</small></span><svg class="btn-fl" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn-wa" href="menu/?llevar">
+          <svg aria-hidden="true"><use href="#i-bag"/></svg><span>Pedir para llevar<small>Arma tu pedido y mándalo por WhatsApp</small></span><svg class="btn-fl" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
 
-  <!-- Lo principal: el menú y el pedido para llevar -->
-  <nav class="acciones" aria-label="Menú y pedidos">
-    <a class="btn btn-tinta" href="menu/">
-      <svg aria-hidden="true"><use href="#i-menu"/></svg><span>Ver el menú</span><svg class="btn-fl" aria-hidden="true"><use href="#i-arrow"/></svg>
-    </a>
-    <a class="btn btn-wa" href="menu/?llevar">
-      <svg aria-hidden="true"><use href="#i-bag"/></svg><span>Pedir para llevar<small>Arma tu pedido y mándalo por WhatsApp</small></span><svg class="btn-fl" aria-hidden="true"><use href="#i-arrow"/></svg>
-    </a>
-  </nav>
+<main class="contenido wrap">
 
-  <!-- Redes y contacto (se arma con config.js) -->
-  <section class="hoja" aria-labelledby="t-redes">
-    <h2 class="etq" id="t-redes">Redes y contacto</h2>
-    <ul class="redes" id="redes"></ul>
+  <!-- Las secciones del menú, con su foto (se arman con menu.js) -->
+  <section class="hoja ancho" id="menu-fotos" aria-labelledby="t-menu">
+    <div class="hoja-cab">
+      <div>
+        <h2 class="etq" id="t-menu">El menú</h2>
+        <p class="lead"><span data-dato="totalOpciones">179</span> opciones en <span data-dato="totalSecciones">8</span> secciones. Toca una para verla.</p>
+      </div>
+      <a class="btn-chico btn-chico-tinta" href="menu/">Ver todo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="secciones-menu">
+      <ul class="tiles" id="tiles"></ul>
+      <!-- En computadora: el QR para abrir el menú en el celular -->
+      <aside class="qr-pc" aria-label="Abrir el menú en tu celular">
+        <img src="img/qr-menu.svg" alt="Código QR que abre el menú" width="132" height="132">
+        <p><b>¿Estás en la computadora?</b> Escanea con tu celular y abre el menú ahí.</p>
+      </aside>
+    </div>
   </section>
 
-  <section class="hoja" aria-labelledby="t-saber">
-    <h2 class="etq" id="t-saber">Bueno saber</h2>
-    <ul class="avisos" id="avisos"></ul>
+  <!-- Cómo se pide para llevar -->
+  <section class="hoja ancho" id="para-llevar" aria-labelledby="t-llevar">
+    <h2 class="etq" id="t-llevar">Para llevar</h2>
+    <p class="lead">Pide en 3 pasos, sin llamar.</p>
+    <ol class="pasos-lista">
+      <li><b>Agrega lo que quieras</b><span>Toca <em>Agregar</em> en cada platillo o bebida y ajusta con <em>−</em> y <em>+</em>.</span></li>
+      <li><b>Revisa tu pedido</b><span>Ves el total, pones tu nombre y a qué hora pasas por él.</span></li>
+      <li><b>Mándalo por WhatsApp</b><span>Se abre WhatsApp con el pedido ya escrito, listo para enviar al local.</span></li>
+    </ol>
+    <a class="btn btn-wa btn-centro" href="menu/?llevar"><svg aria-hidden="true"><use href="#i-bag"/></svg><span>Empezar mi pedido</span><svg class="btn-fl" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </section>
+
+  <!-- Redes y contacto (se arma con config.js) -->
+  <section class="hoja" id="contacto" aria-labelledby="t-redes">
+    <h2 class="etq" id="t-redes">Redes y contacto</h2>
+    <ul class="redes" id="redes"></ul>
   </section>
 
   <section class="hoja" id="horario" aria-labelledby="t-horario">
@@ -94,25 +141,32 @@
     <p class="nota">Horario publicado en Google Maps. Los días “por confirmar” se ponen cuando el local los confirme.</p>
   </section>
 
-  <section class="hoja" id="llegar" aria-labelledby="t-llegar">
-    <h2 class="etq" id="t-llegar">Cómo llegar</h2>
-    <p class="dir" data-dato="direccion"></p>
-    <div class="fila">
-      <a class="btn-chico" data-ir="comoLlegar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
-      <a class="btn-chico" data-ir="waze" target="_blank" rel="noopener">Waze</a>
-      <button class="btn-chico" id="copiarDir" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button>
-    </div>
-    <div class="mapa"><iframe id="mapa" title="Mapa de NUEZ MOSCADA en Coapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  <section class="hoja" id="saber" aria-labelledby="t-saber">
+    <h2 class="etq" id="t-saber">Bueno saber</h2>
+    <ul class="avisos" id="avisos"></ul>
   </section>
 
   <section class="hoja" id="resenas" aria-labelledby="t-resenas">
     <h2 class="etq" id="t-resenas">Reseñas en Google</h2>
-    <p class="cal"><b data-dato="calificacion">4.5</b><span class="estrellas" aria-hidden="true"><i id="estrellas">★★★★★</i>★★★★★</span></p>
-    <p class="cal-n"><span data-dato="resenas">128</span> reseñas en Google Maps</p>
+    <div class="cal-caja">
+      <p class="cal"><b data-dato="calificacion">4.5</b><span class="estrellas" aria-hidden="true"><i id="estrellas">★★★★★</i>★★★★★</span></p>
+      <p class="cal-n"><span data-dato="resenas">128</span> reseñas en Google Maps</p>
+    </div>
     <div class="fila">
       <a class="btn-chico" data-ir="leerResenas" target="_blank" rel="noopener">Leer reseñas</a>
       <a class="btn-chico" data-ir="escribirResena" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-star"/></svg>Dejar una reseña</a>
     </div>
+  </section>
+
+  <section class="hoja llegar" id="llegar" aria-labelledby="t-llegar">
+    <h2 class="etq" id="t-llegar">Cómo llegar</h2>
+    <p class="dir" data-dato="direccion"></p>
+    <div class="fila">
+      <a class="btn-chico btn-chico-tinta" data-ir="comoLlegar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
+      <a class="btn-chico" data-ir="waze" target="_blank" rel="noopener">Waze</a>
+      <button class="btn-chico" id="copiarDir" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copiar dirección</button>
+    </div>
+    <div class="mapa"><iframe id="mapa" title="Mapa de NUEZ MOSCADA en Coapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </section>
 
   <section class="hoja" id="instagram" aria-labelledby="t-ig">
@@ -121,21 +175,36 @@
     <div class="ig"><iframe id="igPerfil" title="Publicaciones recientes de Instagram de NUEZ MOSCADA" loading="lazy" scrolling="no"></iframe></div>
     <a class="btn btn-linea" data-ir="instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span>Seguir en Instagram</span></a>
   </section>
-
-  <!-- En computadora: el QR para abrir el menú en el celular -->
-  <section class="hoja solo-pc" aria-labelledby="t-qr">
-    <h2 class="etq" id="t-qr">El menú en tu celular</h2>
-    <div class="qr"><img src="img/qr-menu.svg" alt="Código QR que abre el menú" width="150" height="150"><p>Escanéalo con la cámara de tu celular.</p></div>
-  </section>
 </main>
 
-<footer class="pie wrap">
-  <svg class="pie-logo" aria-hidden="true"><use href="#logo"/></svg>
-  <p class="pie-nombre">NUEZ MOSCADA · Café et boulangerie</p>
-  <p class="pie-dir" data-dato="direccion"></p>
-  <button class="pie-compartir" id="compartir" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg>Compartir esta página</button>
-  <p class="pie-small">Fotos de portada y del menú: ilustrativas, de uso libre. <a href="creditos.html">Créditos</a></p>
+<footer class="pie">
+  <div class="pie-in wrap">
+    <div class="pie-marca">
+      <svg class="pie-logo" aria-hidden="true"><use href="#logo"/></svg>
+      <p class="pie-nombre">NUEZ MOSCADA · Café et boulangerie</p>
+      <p class="pie-dir" data-dato="direccion"></p>
+    </div>
+    <nav class="pie-links" aria-label="Enlaces">
+      <a href="menu/">Menú</a>
+      <a href="menu/?llevar">Pedir para llevar</a>
+      <a data-ir="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+      <a data-ir="instagram" target="_blank" rel="noopener">Instagram</a>
+      <a data-ir="comoLlegar" target="_blank" rel="noopener">Cómo llegar</a>
+    </nav>
+    <div class="pie-fin">
+      <button class="pie-compartir" id="compartir" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg>Compartir esta página</button>
+      <p class="pie-small">Fotos de portada y del menú: ilustrativas, de uso libre. <a href="creditos.html">Créditos</a></p>
+    </div>
+  </div>
 </footer>
+
+<!-- Celular: botones rápidos abajo (aparecen al bajar) -->
+<nav class="rapida" id="rapida" aria-label="Accesos rápidos">
+  <a href="menu/"><svg aria-hidden="true"><use href="#i-menu"/></svg>Menú</a>
+  <a class="rapida-wa" href="menu/?llevar"><svg aria-hidden="true"><use href="#i-bag"/></svg>Para llevar</a>
+  <a data-ir="telefono"><svg aria-hidden="true"><use href="#i-tel"/></svg>Llamar</a>
+  <a data-ir="comoLlegar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Llegar</a>
+</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

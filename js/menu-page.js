@@ -89,7 +89,11 @@
     activa = id;
     $$(".cat", cats).forEach(b => b.setAttribute("aria-current", b.dataset.sec === id));
     const b = $(`.cat[data-sec="${id}"]`, cats);
-    if (b) cats.scrollTo({ left: b.offsetLeft - (cats.clientWidth - b.offsetWidth) / 2, behavior: suave() });
+    // centra la pestaña (se mide contra la barra, no contra la página: en pantallas anchas la barra no empieza en 0)
+    if (b && cats.scrollWidth > cats.clientWidth) {
+      const x = b.getBoundingClientRect().left - cats.getBoundingClientRect().left + cats.scrollLeft;
+      cats.scrollTo({ left: x - (cats.clientWidth - b.offsetWidth) / 2, behavior: suave() });
+    }
   }
   cats.addEventListener("click", ev => {
     const b = ev.target.closest("[data-sec]"); if (!b) return;
@@ -157,12 +161,13 @@
   }
 
   /* ---------- Enlace directo: menu/#prod-…, #grp-…, #sec-… ---------- */
-  function irAlAncla() {
+  function irAlAncla(ev) {
     const id = decodeURIComponent(location.hash.slice(1));
     const el = id && document.getElementById(id);
     if (!el) return;
     const esItem = el.classList.contains("it") || el.tagName === "LI";
-    el.scrollIntoView({ block: esItem ? "center" : "start" });
+    // al abrir el enlace se llega directo; dentro de la página, con desplazamiento suave
+    el.scrollIntoView({ block: esItem ? "center" : "start", behavior: ev ? suave() : "instant" });
     if (esItem) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
     const sec = el.closest(".msec"); if (sec) marcar(sec.id.replace(/^sec-/, ""));
     saltando = Date.now();
@@ -170,7 +175,7 @@
   addEventListener("hashchange", irAlAncla);
   if (location.hash) {
     // espera a que carguen las fuentes para que la posición sea exacta
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(irAlAncla));
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => irAlAncla()));
   }
 
   /* ---------- Foto de Instagram en una hoja ---------- */

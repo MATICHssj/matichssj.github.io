@@ -26,23 +26,29 @@ Lo que no se sabe (horario de lunes a viernes, cierre del domingo) se muestra co
 
 ### Página principal — `index.html`
 
-Sencilla, como la de su Instagram (estilo "link en la bio"), con el mismo estilo del menú:
+Con el mismo estilo del menú impreso. Se adapta a celular, tablet (desde 720 px) y
+computadora (desde 1024 px):
 
 | Parte | Qué tiene |
 | --- | --- |
-| Portada | Foto en blanco y negro, logo, nombre y "Coapa · Tlalpan". Debajo, si está abierto hoy. |
-| Botones grandes | **Ver el menú** (`menu/`) y **Pedir para llevar** (`menu/?llevar`, abre el menú ya en modo pedido). |
+| Barra de arriba | Solo en tablet y computadora: logo, Menú, Para llevar, Horario, Cómo llegar, Instagram y WhatsApp. |
+| Portada | Foto en blanco y negro, logo, nombre, si está abierto hoy y los botones **Ver el menú** (`menu/`) y **Pedir para llevar** (`menu/?llevar`). En celular los botones van debajo de la foto; en tablet y computadora, encima. |
+| El menú | Una foto por sección con cuántas opciones tiene y desde cuánto cuesta (sale de `menu.js`). Cada foto abre esa sección (`menu/#sec-…`). En computadora, además, el QR para abrir el menú en el celular. |
+| Para llevar | Cómo pedir en 3 pasos y botón **Empezar mi pedido**. |
 | Redes y contacto | Instagram, WhatsApp, llamar y Google Maps. Facebook y TikTok aparecen solos si se ponen en `config.js` (hoy no se conocen). |
-| Bueno saber | Los mismos recuadros del menú (desayunos hasta las 13:30, paquete de $60, WiFi…). |
 | Horario | La semana con el día de hoy resaltado. |
-| Cómo llegar | Dirección, Google Maps, Waze, copiar dirección y mapa. |
+| Bueno saber | Los mismos recuadros del menú (desayunos hasta las 13:30, paquete de $60, WiFi…). |
 | Reseñas en Google | Calificación y botones para leer y dejar reseña. |
+| Cómo llegar | Dirección, Google Maps, Waze, copiar dirección y mapa. |
 | En su Instagram | Visor oficial del perfil (se actualiza solo) y botón para seguirlos. |
-| Pie | Botón para compartir la página. En computadora se ve el QR del menú. |
+| Pie | Enlaces, botón para compartir la página y créditos. |
+| Botones rápidos | Solo en celular: al bajar aparece abajo una barra con Menú, Para llevar, Llamar y Llegar. |
 
 ### Página del menú (la del QR) — `menu/`
 
 Página aparte, pensada para abrirse en el celular al escanear el QR de la mesa.
+En computadora cada sección se ve en dos columnas, como una carta, y en "para llevar"
+el botón **Agregar** queda a la derecha de cada platillo.
 Tiene el estilo del menú impreso del local: papel kraft, letra de máquina de escribir (Courier Prime),
 etiquetas negras y una foto en blanco y negro al inicio de cada sección.
 

@@ -2,7 +2,8 @@
    NUEZ MOSCADA — página del menú (se abre con el QR)
    Estilo del menú impreso del local: papel kraft, fotos en blanco
    y negro, letra de máquina de escribir y etiquetas negras.
-   Pensada primero para celular.
+   Pensada primero para celular; en computadora, cada sección
+   va en dos columnas, como una carta.
    ========================================================= */
 :root {
   --kraft: #d7d0c3;
@@ -107,6 +108,9 @@ svg { flex: none; }
   transition: background .2s, color .2s;
 }
 .cat[aria-current="true"] { background: var(--btn); color: var(--btn-txt); }
+/* si caben todas, quedan centradas; si no, se deslizan */
+.cat:first-child { margin-left: auto; } .cat:last-child { margin-right: auto; }
+@media (hover: hover) { .cat:hover { color: var(--ink); background: var(--chip); } .cat[aria-current="true"]:hover { background: var(--btn); color: var(--btn-txt); } }
 .buscando .cats { display: none; }
 
 /* ---------- Portada (como la del menú impreso) ---------- */
@@ -335,7 +339,7 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   position: absolute; top: -6px; right: -7px; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 11px;
   display: grid; place-items: center; background: var(--butter); color: #4a3410; font-size: .72rem;
 }
-.bp-txt { flex: 1; text-align: left; }
+.bp-txt { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bp-total { font: 700 1.02rem var(--mono); }
 .barra-pedido.vacia .bp-ver { background: var(--grano), var(--paper); color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
 .barra-pedido.vacia .bp-bolsa { background: var(--chip); color: var(--ink); }
@@ -465,3 +469,67 @@ body:has(dialog[open]) { overflow: hidden; }
 .toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
 .pd-cuando { margin: 16px 0 0; }
 .pd-cuando .campo { margin-top: 10px; }
+
+/* =========================================================
+   Pantallas chicas (menos de 375px)
+   ========================================================= */
+@media (max-width: 374px) {
+  .wrap { padding-inline: 14px; }
+  .portada, .msec-foto { margin-inline: -14px; }
+  .brand-txt b { display: none; }
+  .brand-txt i { font-size: 1.15rem; }
+  .web-btn { padding: 0 .7rem; }
+  .barra-pedido.cta .bp-total { display: none; }
+  .bp-txt { white-space: normal; font-size: .9rem; line-height: 1.2; }
+  .toast { white-space: normal; text-align: center; width: max-content; }
+  .avisos li { font-size: .7rem; padding: 8px 9px; }
+  .it-name, .it-precio { font-size: .95rem; }
+}
+
+/* =========================================================
+   Tablet y computadora
+   ========================================================= */
+@media (min-width: 720px) {
+  .avisos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .avisos li { padding: 11px 12px; }
+  .msec-hoja { margin: 0; padding: 22px 26px 10px; }
+  .msec-foto { min-height: 240px; }
+  .msec-head { padding: 0 24px 20px; }
+  .msec h2 { font-size: 3rem; }
+  .it-name, .it-precio { font-size: 1.04rem; }
+  .bp-ver { max-width: 680px; }
+  /* en "para llevar", el botón Agregar va a la derecha del platillo */
+  .llevar .it:not(.paso) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 18px; align-items: center; }
+  .llevar .it:not(.paso) > * { grid-column: 1; }
+  .llevar .it:not(.paso) > .it-pedir { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  .llevar .grp-head .tallas { display: none; }
+  .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 960px) {
+  .wrap { max-width: 1080px; padding-inline: 32px; }
+  .portada { height: min(56vh, 460px); }
+  .portada-marca { font-size: 3rem; }
+  .portada-sub { font-size: 2.1rem; }
+  .intro h1 { font-size: 4.2rem; }
+  .avisos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .avisos li.destacado { grid-column: 1 / -1; }
+  .msec-foto { min-height: 280px; }
+  .msec-head { padding: 0 32px 24px; }
+  .msec h2 { font-size: 3.6rem; }
+  /* dos columnas por sección, como en la carta impresa */
+  .msec-hoja { column-count: 2; column-gap: 48px; column-rule: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent); padding: 26px 32px 14px; }
+  .msec-nota { column-span: all; margin-bottom: 10px; }
+  .grp, .grp:first-child { break-inside: avoid; margin-top: 0; padding-top: 4px; padding-bottom: 22px; }
+  .msec-nota + .grp { margin-top: 0; }
+  .pie-card { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 4px 22px; text-align: left; padding: 24px 28px; }
+  .pie-logo { grid-row: 1 / 3; width: 70px; height: 70px; }
+  .pie-dir { margin: 0; max-width: none; }
+  .pie-acc { justify-content: flex-start; grid-column: 2; }
+  .pie-web { grid-column: 3; grid-row: 1 / 3; margin: 0; padding: 0 20px; }
+  .pie-nota { text-align: center; }
+}
+@media (hover: hover) {
+  .web-btn:hover, .pie-web:hover { filter: brightness(1.15); }
+  .pie-acc a:hover { background: var(--btn); color: var(--btn-txt); }
+  .llevar-btn:hover, .pd-add:hover { background: var(--btn); color: var(--btn-txt); }
+}

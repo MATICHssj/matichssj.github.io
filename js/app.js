@@ -1,6 +1,6 @@
 /* =========================================================
-   NUEZ MOSCADA — página principal (sencilla)
-   Todo sale de js/config.js y js/menu.js (avisos).
+   NUEZ MOSCADA — página principal
+   Todo sale de js/config.js y js/menu.js (secciones y avisos).
    ========================================================= */
 (function () {
   "use strict";
@@ -27,7 +27,12 @@
     telefono: `tel:${C.telefonoLink}`,
     instagram: C.instagram
   };
+  const RES = M.secciones.map(s => ({ s, r: U.resumenSeccion(s) }));
+  const totalOpciones = RES.reduce((a, x) => a + x.r.opciones, 0);
   const DATOS = {
+    totalOpciones: String(totalOpciones),
+    totalSecciones: String(M.secciones.length),
+    resumenMenu: `${totalOpciones} opciones, con precios`,
     calificacion: String(C.calificacionGoogle),
     resenas: String(C.resenasGoogle),
     direccion: C.direccion,
@@ -53,6 +58,14 @@
       <span class="red-ico"><svg aria-hidden="true"><use href="#i-${r.ico}"/></svg></span>
       <span class="red-txt"><b>${esc(r.nombre)}</b><span>${esc(r.det)}</span></span>
       <svg class="red-fl" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a></li>`).join("");
+
+  /* ---------- Secciones del menú con su foto (cada una abre esa parte del menú) ---------- */
+  const foto = n => (window.NM_FOTOS && window.NM_FOTOS[n]) || `img/menu/${n}.webp`;
+  $("#tiles").innerHTML = RES.map(({ s, r }) => `
+    <li><a class="tile" href="menu/#sec-${esc(s.id)}">
+      ${s.foto ? `<img src="${esc(foto(s.foto))}" alt="" loading="lazy" decoding="async" width="900" height="600">` : ""}
+      <span class="tile-txt"><b>${esc(s.nombre)}</b><small><span>${r.opciones} opciones</span>${r.desde != null ? `<span>desde ${U.dinero(r.desde)}</span>` : ""}</small></span>
     </a></li>`).join("");
 
   /* ---------- Bueno saber (los mismos recuadros del menú) ---------- */
@@ -91,6 +104,26 @@
     const h = d && d.type === "MEASURE" && d.details && d.details.height;
     if (h) ig.style.height = `${Math.ceil(h)}px`;
   });
+
+  /* ---------- Celular: botones rápidos al pasar los botones grandes ---------- */
+  const rapida = $("#rapida"), acciones = $("#acciones");
+  if (rapida && acciones && "IntersectionObserver" in window) {
+    new IntersectionObserver(([x]) => {
+      rapida.classList.toggle("ver", !x.isIntersecting && x.boundingClientRect.top < 0);
+    }).observe(acciones);
+  }
+
+  /* ---------- Barra de arriba: marca la sección que se está viendo ---------- */
+  const navLinks = $$('.top-nav a[href^="#"]');
+  if (navLinks.length && "IntersectionObserver" in window) {
+    const visibles = new Map();
+    const io = new IntersectionObserver(ents => {
+      ents.forEach(x => visibles.set(x.target.id, x.isIntersecting));
+      const actual = navLinks.map(a => a.getAttribute("href").slice(1)).filter(id => visibles.get(id)).pop();
+      navLinks.forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href") === `#${actual}`)));
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    navLinks.forEach(a => { const el = document.getElementById(a.getAttribute("href").slice(1)); if (el) io.observe(el); });
+  }
 
   /* ---------- Copiar dirección y compartir la página ---------- */
   $("#copiarDir").addEventListener("click", async () => {
