@@ -83,7 +83,7 @@ etiquetas negras y una foto en blanco y negro al inicio de cada sección.
 
 ### QR
 
-- `img/qr-menu.svg` apunta a **https://matichssj.github.io/nuez-moscada/menu/**.
+- `img/qr-menu.svg` apunta a **https://matichssj.github.io/menu/** (la página está en **https://matichssj.github.io/**).
 - Si el sitio se publica en otra dirección (otro repositorio o un dominio propio), hay que
   hacer un QR nuevo que apunte a `<dirección del sitio>/menu/` y reemplazar ese archivo y la
   tarjeta impresa.
