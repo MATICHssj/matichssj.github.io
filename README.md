@@ -179,15 +179,43 @@ Redes: `instagram` ya está. Si el local tiene Facebook o TikTok, poner el enlac
 
 - `?hora=sabado-20:45` muestra la página como si fuera ese día y hora.
 
+## Google (SEO)
+
+- Cada página tiene título y descripción pensados para búsquedas como
+  "nuez moscada coapa" o "nuez moscada café tlalpan", su dirección canónica e ícono.
+- `herramientas/seo.js` escribe los datos estructurados de schema.org (el local como
+  cafetería y panadería, con dirección, teléfono, Instagram, Google Maps y el menú
+  completo con precios) y genera `sitemap.xml`. Hay que correrlo de nuevo cuando
+  cambie el menú o algún dato de `config.js`:
+
+  ```bash
+  node herramientas/seo.js
+  ```
+
+- El horario no se publica en esos datos hasta que estén confirmados todos los días
+  (si no, Google daría el local por cerrado esos días).
+- La franja "Propuesta de sitio web" tiene `data-nosnippet` para que Google no la use
+  en el resultado.
+
 ## Pasar a sitio oficial
 
 1. `js/config.js` → `MODO_DEMO: false`.
-2. `index.html` → borrar la línea `<meta name="robots" content="noindex, nofollow">`.
-3. `robots.txt` → borrar la línea `Disallow: /`.
-4. Agregar la URL del sitio en Google Maps (Perfil de Negocio → Sitio web) y en la
+2. `index.html` y `menu/index.html` → borrar la línea `<meta name="robots" content="noindex, nofollow">`.
+3. `robots.txt` → dejarlo así:
+
+   ```text
+   User-agent: *
+   Allow: /
+   Sitemap: https://matichssj.github.io/sitemap.xml
+   ```
+
+4. Google Search Console → agregar la propiedad `https://matichssj.github.io/`, verificarla con
+   la etiqueta HTML, enviar `sitemap.xml` y pedir la indexación de la página y del menú.
+5. Agregar la URL del sitio en Google Maps (Perfil de Negocio → Sitio web) y en la
    biografía de Instagram.
-5. Confirmar con el local que quieren recibir pedidos para llevar por WhatsApp en ese número.
-   Si no, quitar el botón "Pedir para llevar" de `menu/index.html` y de `index.html`.
+6. Confirmar el número de WhatsApp del local (`whatsapp` en `js/config.js`) y que quieren
+   recibir ahí los pedidos para llevar. El 55 1717 3272 de Google Maps no tiene WhatsApp:
+   se queda como número para llamar.
 
 ## Vista previa sin publicar
 

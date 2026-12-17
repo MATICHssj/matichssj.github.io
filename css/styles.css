@@ -215,6 +215,7 @@ svg { flex: none; }
 .pie { text-align: center; padding-top: 34px; padding-bottom: calc(34px + env(safe-area-inset-bottom)); }
 .pie-logo { width: 58px; height: 58px; }
 .pie-nombre { margin: 8px 0 0; font: 700 .9rem var(--mono); }
+.pie-desc { margin: 2px 0 0; font: italic .8rem/1.4 var(--mono); color: var(--muted); }
 .pie-dir { margin: 4px auto 0; max-width: 26em; font: .82rem/1.5 var(--mono); color: var(--muted); }
 .pie-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 16px; font: 700 .84rem var(--mono); }
 .pie-links a { padding: 6px 0; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); text-underline-offset: 4px; }
@@ -334,7 +335,7 @@ body:has(.rapida) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .pie { text-align: left; padding-top: 48px; }
   .pie-in { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px 40px; align-items: start; }
   .pie-marca { display: grid; grid-template-columns: 58px 1fr; column-gap: 14px; align-items: center; }
-  .pie-logo { grid-row: 1 / 3; }
+  .pie-logo { grid-row: 1 / 4; }
   .pie-nombre { margin: 0; }
   .pie-dir { margin: 2px 0 0; }
   .pie-links { justify-content: flex-end; margin-top: 0; }
