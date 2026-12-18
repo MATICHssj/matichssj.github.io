@@ -8,6 +8,10 @@ window.NM_CONFIG = {
      <meta name="robots" content="noindex"> de index.html y "Disallow: /" de robots.txt. */
   MODO_DEMO: true,
 
+  /* Dirección del sitio (con / al final). Si cambia, correr
+     "node herramientas/seo.js" y volver a hacer el QR. */
+  sitio: "https://matichssj.github.io/",
+
   nombre: "NUEZ MOSCADA",
   subtitulo: "Café et boulangerie",
 

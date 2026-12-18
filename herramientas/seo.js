@@ -1,9 +1,11 @@
 /* =========================================================
    NUEZ MOSCADA — datos para Google (SEO)
    Escribe los datos estructurados (schema.org, JSON-LD) en
-   index.html y menu/index.html, y genera sitemap.xml.
-   Todo sale de js/config.js y js/menu.js, así que hay que
-   volver a correrlo cuando cambie el menú o algún dato:
+   index.html y menu/index.html, pone la dirección del sitio
+   (config.sitio) en canonical y og:url/og:image, y genera
+   sitemap.xml. Todo sale de js/config.js y js/menu.js, así
+   que hay que volver a correrlo cuando cambie el menú, la
+   dirección o algún dato:
 
      node herramientas/seo.js
    ========================================================= */
@@ -12,7 +14,6 @@ const path = require('path');
 const vm = require('vm');
 
 const SITIO = path.join(__dirname, '..');
-const URL_SITIO = 'https://matichssj.github.io/';
 const hoy = new Date().toISOString().slice(0, 10);
 
 // carga config.js y menu.js como lo haría el navegador
@@ -20,6 +21,7 @@ const ctx = { window: {} };
 vm.createContext(ctx);
 for (const f of ['js/config.js', 'js/menu.js']) vm.runInContext(fs.readFileSync(path.join(SITIO, f), 'utf8'), ctx);
 const C = ctx.window.NM_CONFIG, M = ctx.window.NM_MENU;
+const URL_SITIO = C.sitio.replace(/\/?$/, '/');
 
 /* ---------- Rango de precios (sin contar los extras) ---------- */
 const precios = [];
@@ -119,6 +121,12 @@ function poner(archivo, datos) {
   let html = fs.readFileSync(p, 'utf8');
   const re = /<!-- SEO:inicio[\s\S]*?<!-- SEO:fin -->/;
   html = re.test(html) ? html.replace(re, () => bloque(datos)) : html.replace('</head>', () => `  ${bloque(datos)}\n</head>`);
+  // dirección del sitio en canonical, og:url y og:image
+  const ruta = archivo.replace(/index\.html$/, '');
+  html = html
+    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${URL_SITIO}${ruta}`)
+    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${URL_SITIO}${ruta}`)
+    .replace(/(<meta property="og:image" content=")[^"]*(img\/og\.jpg)/, `$1${URL_SITIO}$2`);
   fs.writeFileSync(p, html);
   console.log(`${archivo}: datos para Google actualizados`);
 }
