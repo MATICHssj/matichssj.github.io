@@ -139,4 +139,6 @@ fs.writeFileSync(path.join(SITIO, 'sitemap.xml'), `<?xml version="1.0" encoding=
   <url><loc>${URL_SITIO}menu/</loc><lastmod>${hoy}</lastmod></url>
 </urlset>
 `);
-console.log(`sitemap.xml: 2 páginas · precios ${rango}`);
+// robots.txt: deja pasar a Google y le dice dónde está el sitemap
+fs.writeFileSync(path.join(SITIO, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${URL_SITIO}sitemap.xml\n`);
+console.log(`sitemap.xml y robots.txt: 2 páginas · precios ${rango}`);

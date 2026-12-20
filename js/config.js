@@ -3,9 +3,9 @@
    Solo datos confirmados (Google Maps e Instagram del local).
    ========================================================= */
 window.NM_CONFIG = {
-  /* true  = propuesta: se ve la franja "Propuesta de sitio web".
-     false = sitio oficial. Al pasar a false, quitar también
-     <meta name="robots" content="noindex"> de index.html y "Disallow: /" de robots.txt. */
+  /* true  = propuesta: se ve la franja "Propuesta de sitio web" y un aviso
+             antes de abrir WhatsApp con el pedido.
+     false = sitio oficial. */
   MODO_DEMO: true,
 
   /* Dirección del sitio (con / al final). Si cambia, correr

@@ -1,4 +1,4 @@
 User-agent: *
-# Versión demo / propuesta: no indexar.
-# Al publicar como sitio oficial, borrar la línea "Disallow: /".
-Disallow: /
+Allow: /
+
+Sitemap: https://matichssj.github.io/sitemap.xml

@@ -6,8 +6,9 @@ Sitio sencillo (página principal + menú) para **NUEZ MOSCADA Café et Boulange
 Es HTML, CSS y JavaScript sin compilación: se sube tal cual a cualquier hosting
 estático (GitHub Pages, Netlify, Cloudflare Pages…).
 
-> **Estado: propuesta.** Tiene una franja "Propuesta de sitio web" arriba y no
-> aparece en Google. Ver [Pasar a sitio oficial](#pasar-a-sitio-oficial).
+> **Estado: propuesta.** Tiene una franja "Propuesta de sitio web" arriba. Ya está
+> abierta para Google (sin `noindex`, con `robots.txt` y `sitemap.xml`). Ver
+> [Pasar a sitio oficial](#pasar-a-sitio-oficial).
 
 ## Regla del contenido
 
@@ -196,26 +197,44 @@ Redes: `instagram` ya está. Si el local tiene Facebook o TikTok, poner el enlac
   (si no, Google daría el local por cerrado esos días).
 - La franja "Propuesta de sitio web" tiene `data-nosnippet` para que Google no la use
   en el resultado.
+- Para que Google la encuentre antes: en [Search Console](https://search.google.com/search-console)
+  agregar la propiedad (prefijo de URL), verificarla con la etiqueta HTML
+  (`<meta name="google-site-verification" …>` en el `<head>` de `index.html`), enviar
+  `sitemap.xml` y pedir la indexación de `/` y `/menu/` en "Inspección de URLs".
+
+## Dominio propio
+
+GitHub Pages sirve el sitio con un dominio propio (por ejemplo `nuezmoscadacoapa.com`) sin
+cambiar de repositorio; `matichssj.github.io` redirige solo al dominio nuevo.
+
+1. Comprar el dominio (Cloudflare, Namecheap, GoDaddy, Akky para `.mx`…).
+2. En el DNS del dominio:
+
+   | Tipo | Nombre | Valor |
+   | --- | --- | --- |
+   | A | @ | 185.199.108.153 |
+   | A | @ | 185.199.109.153 |
+   | A | @ | 185.199.110.153 |
+   | A | @ | 185.199.111.153 |
+   | CNAME | www | matichssj.github.io |
+
+   En Cloudflare, esos registros en "Solo DNS" (nube gris).
+3. En el repositorio: archivo `CNAME` con el dominio (una línea, sin `https://`), y en
+   `js/config.js` → `sitio: "https://<dominio>/"`. Luego `node herramientas/seo.js`
+   (actualiza canonical, og, datos para Google, `sitemap.xml` y `robots.txt`) y volver a
+   hacer el QR y la tarjeta.
+4. Settings → Pages → marcar **Enforce HTTPS** cuando GitHub termine el certificado.
+5. Search Console: agregar el dominio nuevo como propiedad y enviar `sitemap.xml`.
 
 ## Pasar a sitio oficial
 
-1. `js/config.js` → `MODO_DEMO: false`.
-2. `index.html` y `menu/index.html` → borrar la línea `<meta name="robots" content="noindex, nofollow">`.
-3. `robots.txt` → dejarlo así:
-
-   ```text
-   User-agent: *
-   Allow: /
-   Sitemap: https://matichssj.github.io/sitemap.xml
-   ```
-
-4. Google Search Console → agregar la propiedad `https://matichssj.github.io/`, verificarla con
-   la etiqueta HTML, enviar `sitemap.xml` y pedir la indexación de la página y del menú.
-5. Agregar la URL del sitio en Google Maps (Perfil de Negocio → Sitio web) y en la
-   biografía de Instagram.
-6. Confirmar el número de WhatsApp del local (`whatsapp` en `js/config.js`) y que quieren
+1. `js/config.js` → `MODO_DEMO: false` (quita la franja de propuesta y el aviso antes de WhatsApp).
+2. Confirmar el número de WhatsApp del local (`whatsapp` en `js/config.js`) y que quieren
    recibir ahí los pedidos para llevar. El 55 1717 3272 de Google Maps no tiene WhatsApp:
    se queda como número para llamar.
+3. Agregar la URL del sitio en Google Maps (Perfil de Negocio → Sitio web) y en la
+   biografía de Instagram.
+4. Si el dominio lo compró otra persona, pasarlo a nombre del local.
 
 ## Vista previa sin publicar
 
